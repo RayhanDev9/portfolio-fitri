@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Locked palette from pllate-warna.png */
+  --sage: #ccd5ae;
+  --olive: #e9edc9;
+  --cream: #fefae0;
+  --sand: #faedcd;
+  --tan: #d4a373;
+
+  /* Derived warm earthy ink tokens for WCAG AA contrast */
+  --ink: #3a3226;
+  --ink-strong: #2f2a21;
+  --ink-muted: #5c5242;
+  --tan-deep: #8c5e32;
+  --sage-deep: #6b7752;
+
+  /* Semantic roles */
+  --background: var(--cream);
+  --surface: var(--sand);
+  --surface-alt: var(--olive);
+  --foreground: var(--ink);
+  --muted: var(--ink-muted);
+  --accent: var(--tan);
+  --accent-foreground: var(--ink-strong);
+  --accent-soft: var(--sage);
 }
 
 @theme inline {
+  /* Palette tokens */
+  --color-sage: var(--sage);
+  --color-olive: var(--olive);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-tan: var(--tan);
+
+  /* Ink tokens */
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-muted: var(--ink-muted);
+  --color-tan-deep: var(--tan-deep);
+  --color-sage-deep: var(--sage-deep);
+
+  /* Semantic tokens */
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+
+  /* Typography tokens */
+  --font-sans: var(--font-lato), "Lato", Arial, sans-serif;
+  --font-display: var(--font-roboto-condensed), "Roboto Condensed", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
 }
