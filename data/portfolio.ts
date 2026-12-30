@@ -30,6 +30,10 @@ export interface ExperienceItem {
   summary: string;
   dailyTasks: string[];
   standards: string[];
+  imageUrl?: string;
+  imageAlt?: string;
+  imagePosition?: string;
+  isMockImage?: boolean;
   isMockDetail: boolean;
 }
 
@@ -189,6 +193,12 @@ export const experiences: ExperienceItem[] = [
       "Memastikan kebersihan meja kerja dan penataan ulang area selesai jam kerja.",
     ],
     standards: ["Higienitas", "SOP Harian", "5R / 5S", "Ketepatan Waktu"],
+    // Foto stok publik sementara dari Pexels (ilustrasi — ganti dengan dokumentasi asli)
+    imageUrl:
+      "https://images.pexels.com/photos/30635719/pexels-photo-30635719.jpeg?auto=compress&cs=tinysrgb&w=900",
+    imageAlt:
+      "Ilustrasi sementara tumpukan wadah makanan siap saji berisi nasi, sayur, dan lauk",
+    isMockImage: true,
     isMockDetail: true,
   },
   {
@@ -207,6 +217,13 @@ export const experiences: ExperienceItem[] = [
       "Menyusun, melipat, dan menghitung jumlah baju per bundel sebelum serah terima.",
     ],
     standards: ["K3 Dasar", "Quality Control", "Packing", "Target Harian"],
+    // Foto stok publik sementara dari Pexels (ilustrasi — ganti dengan dokumentasi asli)
+    imageUrl:
+      "https://images.pexels.com/photos/9983579/pexels-photo-9983579.jpeg?auto=compress&cs=tinysrgb&w=900",
+    imageAlt:
+      "Ilustrasi sementara tangan mengarahkan kain pada mesin jahit",
+    imagePosition: "object-[center_62%]",
+    isMockImage: true,
     isMockDetail: true,
   },
   {
@@ -223,6 +240,12 @@ export const experiences: ExperienceItem[] = [
       "Mengikuti praktik dasar kerapian kerja, keselamatan, dan kerja kelompok.",
     ],
     standards: ["Disiplin", "Kerja Tim"],
+    // Foto stok publik sementara dari Pexels (ilustrasi — ganti dengan dokumentasi asli)
+    imageUrl:
+      "https://images.pexels.com/photos/256491/pexels-photo-256491.jpeg?auto=compress&cs=tinysrgb&w=900",
+    imageAlt:
+      "Ilustrasi sementara barisan meja dan kursi kayu di ruang kelas",
+    isMockImage: true,
     isMockDetail: true,
   },
 ];

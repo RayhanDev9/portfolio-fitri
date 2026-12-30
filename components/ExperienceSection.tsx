@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import Image from "next/image";
 import { experiences } from "@/data/portfolio";
 import { MotionReveal } from "./MotionReveal";
 
@@ -59,6 +60,18 @@ export function ExperienceSection() {
                         />
                         <span>{item.location}</span>
                       </p>
+
+                      {item.imageUrl && (
+                        <div className="relative mt-4 aspect-[16/10] w-full max-w-md  overflow-hidden rounded-2xl border border-ink/10 bg-surface lg:max-w-75 lg:mx-0 md:mx-auto">
+                          <Image
+                            src={item.imageUrl}
+                            alt={item.imageAlt ?? item.organization}
+                            fill
+                            sizes="(min-width: 1024px) 28vw, (min-width: 640px) 28rem, 92vw"
+                            className={`object-cover ${item.imagePosition ?? "object-center"}`}
+                          />
+                        </div>
+                      )}
                     </div>
 
                     <div className="min-w-0 lg:col-span-8">
