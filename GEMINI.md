@@ -20,10 +20,10 @@ Dokumen ini adalah **sumber kebenaran tunggal (*single source of truth*)** untuk
 
 | Urutan | Token | Hex | CSS Variable | Peran Semantik |
 |---|---|---|---|---|
-| 1 | `sage` | `#CCD5AE` | `--sage` / `--color-sage` | Aksen sekunder, border aktif, tag/badge, highlight section |
-| 2 | `olive` | `#E9EDC9` | `--olive` / `--color-olive` | Surface sekunder, latar card alternatif, hover lembut |
+| 1 | `sage` | `#CCD5AE` | `--sage` / `--color-sage` | Aksen sekunder, border aktif, tag/badge, highlight kecil |
+| 2 | ~~`olive`~~ | ~~`#E9EDC9`~~ | *Dihapus atas permintaan pemilik project* | Tidak dipakai untuk background (bg cukup 2 warna: `cream` & `sand`) |
 | 3 | `cream` | `#FEFAE0` | `--cream` / `--color-cream` | **Background utama** halaman (`--background`) |
-| 4 | `sand` | `#FAEDCD` | `--sand` / `--color-sand` | **Surface utama** (card, panel, navbar, input) |
+| 4 | `sand` | `#FAEDCD` | `--sand` / `--color-sand` | **Background selang-seling / surface utama** (card, panel, navbar, input) |
 | 5 | `tan` | `#D4A373` | `--tan` / `--color-tan` | **Aksen primer** (CTA, highlight, active indicator) |
 
 > *Catatan: warna `#CD9D6F` pada tepi gambar `pllate-warna.png` hanyalah garis bingkai preview swatch, bukan bagian dari 5 warna palet utama.*
@@ -34,7 +34,7 @@ Seluruh 5 warna utama tergolong terang–menengah sehingga tidak cukup kontras u
 
 | Token | Hex | CSS Variable | Fungsi | Rasio Kontras Teruji |
 |---|---|---|---|---|
-| `ink` | `#3A3226` | `--ink` / `--color-ink` | Teks utama & heading | 12.00:1 (`cream`), 10.85:1 (`sand`), 10.47:1 (`olive`), 8.23:1 (`sage`), 5.58:1 (`tan`) |
+| `ink` | `#3A3226` | `--ink` / `--color-ink` | Teks utama & heading | 12.00:1 (`cream`), 10.85:1 (`sand`), 8.23:1 (`sage`), 5.58:1 (`tan`) |
 | `ink-strong` | `#2F2A21` | `--ink-strong` / `--color-ink-strong` | Teks di atas tombol/elemen `tan` | 6.30:1 di `#D4A373` |
 | `ink-muted` | `#5C5242` | `--ink-muted` / `--color-ink-muted` | Subjudul, metadata, caption | 7.28:1 (`cream`), 6.59:1 (`sand`) |
 | `tan-deep` | `#8C5E32` | `--tan-deep` / `--color-tan-deep` | Link & teks aksen di latar terang | 5.31:1 di `#FEFAE0` |
@@ -49,9 +49,8 @@ Seluruh 5 warna utama tergolong terang–menengah sehingga tidak cukup kontras u
 
 | Semantic Class (Tailwind) | Merujuk ke | Kapan Dipakai |
 |---|---|---|
-| `bg-background` | `cream` (`#FEFAE0`) | Latar utama halaman |
-| `bg-surface` | `sand` (`#FAEDCD`) | Card utama, navbar, panel, form input |
-| `bg-surface-alt` | `olive` (`#E9EDC9`) | Section selang-seling, card sekunder, hover halus |
+| `bg-background` | `cream` (`#FEFAE0`) | Latar utama halaman & section ganjil |
+| `bg-surface` | `sand` (`#FAEDCD`) | Section selang-seling, card utama, panel, form input |
 | `bg-accent` | `tan` (`#D4A373`) | Tombol CTA primer, indikator aktif |
 | `text-accent-foreground` | `ink-strong` (`#2F2A21`) | Teks/ikon di atas `bg-accent` |
 | `bg-accent-soft` | `sage` (`#CCD5AE`) | Badge, tag, pill, highlight lembut |
@@ -98,7 +97,7 @@ Sumber font: `font.txt` (`Lato` & `Roboto Condensed`), dimuat via `next/font/goo
 ## 5. Do / Don't Guardrails
 
 ### Do
-- Gunakan `cream` sebagai kanvas utama dan bangun kedalaman lewat layering `sand`, `olive`, `sage`, dan `tan`.
+- Gunakan `cream` dan `sand` sebagai 2 warna background section secara selang-seling, lalu pakai `sage` dan `tan` khusus untuk aksen.
 - Pasangkan `Roboto Condensed` untuk struktur/judul yang tegas dengan `Lato` yang nyaman dibaca untuk isi.
 - Pastikan setiap kombinasi background + teks memenuhi kontras minimal WCAG AA (4.5:1 untuk teks normal, 3:1 untuk teks besar).
 - Gunakan `border-ink/10` atau `border-sage` alih-alih shadow hitam pekat.

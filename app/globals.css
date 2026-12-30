@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  /* Locked palette from pllate-warna.png */
+  /* Locked palette from pllate-warna.png (bg strictly limited to cream & sand) */
   --sage: #ccd5ae;
-  --olive: #e9edc9;
   --cream: #fefae0;
   --sand: #faedcd;
   --tan: #d4a373;
@@ -18,7 +17,6 @@
   /* Semantic roles */
   --background: var(--cream);
   --surface: var(--sand);
-  --surface-alt: var(--olive);
   --foreground: var(--ink);
   --muted: var(--ink-muted);
   --accent: var(--tan);
@@ -29,7 +27,6 @@
 @theme inline {
   /* Palette tokens */
   --color-sage: var(--sage);
-  --color-olive: var(--olive);
   --color-cream: var(--cream);
   --color-sand: var(--sand);
   --color-tan: var(--tan);
@@ -44,7 +41,6 @@
   /* Semantic tokens */
   --color-background: var(--background);
   --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
