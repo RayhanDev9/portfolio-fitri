@@ -22,6 +22,7 @@ Dokumen ini menjadi rencana kerja sebelum implementasi UI portofolio untuk **per
   - Heading / judul / eyebrow / nav label: `Roboto Condensed` (`font-display`)
   - Body / tombol / metadata / daftar: `Lato` (`font-sans`)
 - **Ikon**: `lucide-react` (`^1.97.0`), `strokeWidth={1.75}` konsisten.
+- **Animasi**: `motion` (`^15.0.4`, diimpor dari `motion/react`), dibungkus `<MotionConfig reducedMotion="user">` agar ramah aksesibilitas.
 - **Aturan anti-slop**:
   - Tidak memakai gradient biru/ungu, neon, glow, glassmorphism berlebihan, atau background grid.
   - Variasi ritme & komposisi antar-section (tidak membuat semua section berupa grid kartu seragam).
@@ -56,11 +57,12 @@ portfolio-fitri/
 │   ├── globals.css         # (sudah terkunci) token warna & font Tailwind v4
 │   └── page.tsx            # Merangkai seluruh section portofolio
 ├── components/
-│   ├── Navbar.tsx          # Navigasi sticky + menu mobile responsif (Client Component)
+│   ├── MotionReveal.tsx    # Wrapper animasi ringan berbasis motion/react (Client Component)
+│   ├── Navbar.tsx          # Navigasi sticky + menu mobile AnimatePresence (Client Component)
 │   ├── HeroSection.tsx     # Section Home: headline, info praktis, CTA, frame foto
 │   ├── AboutSection.tsx    # Profil, etos kerja, pendidikan ringkas, Skills
 │   ├── ExperienceSection.tsx # Timeline Experience & Journey terpadu
-│   ├── CertificatesSection.tsx # Daftar sertifikat + modal pratinjau (Client Component)
+│   ├── CertificatesSection.tsx # Daftar sertifikat + modal AnimatePresence (Client Component)
 │   ├── ContactSection.tsx  # Ketersediaan shift, kontak, Unduh CV, footer
 │   └── CvDownloadButton.tsx # Tombol Unduh CV mock yang jujur & jelas (Client Component)
 ├── data/
@@ -96,7 +98,14 @@ Seluruh tipe didefinisikan ketat dengan TypeScript agar aman dan mudah diedit:
 2. **Tap target**: semua link, tombol, dan tombol tutup modal minimal `44×44px`.
 3. **Zero horizontal overflow**: cek gambar (`max-w-full`), teks panjang (`break-words`), dan grid (`min-w-0`).
 4. **Kontras WCAG AA**: patuhi tabel di [`GEMINI.md`](./GEMINI.md) (terutama teks di atas `bg-accent`/`#D4A373` wajib `text-accent-foreground`/`#2F2A21`).
-5. **Motion halus & hemat**: hanya transisi warna/hover ringan (`transition-colors`, lift halus 2px pada kartu sertifikat interaktif, penekanan tombol `active:translate-y-px`) — tidak ada animasi berat, parallax, atau carousel otomatis.
+5. **Strategi animasi (`motion` / `motion/react`)**:
+   - **Aksesibilitas**: wajib `<MotionConfig reducedMotion="user">` agar pengguna dengan *prefers-reduced-motion* tetap nyaman.
+   - **Hanya properti ringan (GPU-friendly)**: `transform` (`x`, `y`, `scale`) dan `opacity` — hindari animasi `width`, `height`, atau `margin`.
+   - **Hero entrance**: fade + geser naik tipis (`12–16px`, durasi ~`0.45–0.55s`, satu kali saat halaman dimuat).
+   - **Scroll reveal**: `whileInView` dengan `viewport={{ once: true, amount: "some" }}` lewat wrapper `MotionReveal.tsx` + stagger tipis (`0.06s`) untuk item timeline/sertifikat.
+   - **Interaksi**: transisi buka/tutup menu mobile & modal pratinjau `Sertifikat` menggunakan `AnimatePresence`; hover halus (`y: -2`) pada kartu sertifikat & tap press ringan (`scale: 0.985`) pada tombol utama.
+   - **Batas anti-slop**: tidak memakai animasi melayang/berdenyut terus-menerus, parallax berat, atau scroll-jacking agar karakter portofolio tetap tenang dan cepat dibuka di HP.
+   - **Next.js 16 boundary**: komponen yang memanggil `motion/react` memakai `"use client"` (tetap diisolasi seminimal mungkin agar Server Component tetap ringan).
 6. **Semantik HTML & keyboard**: `<header>`, `<nav>`, `<main>`, `<section id="...">`, `<footer>`, urutan heading `h1` → `h2` → `h3` benar, `focus-visible` jelas, modal sertifikat bisa ditutup dengan `Escape`.
 
 ---
