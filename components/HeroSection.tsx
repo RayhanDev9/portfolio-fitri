@@ -13,7 +13,7 @@ export function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="max-sm:mt-10 sm:scroll-mt-16 bg-background py-10 sm:py-16 lg:py-24"
+      className="max-sm:mt-10 sm:scroll-mt-16 bg-background max-md:pb-12 max-md:pt-2 sm:py-16 lg:py-24"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="min-w-0 lg:col-span-7">
