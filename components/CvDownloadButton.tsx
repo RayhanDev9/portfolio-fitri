@@ -12,7 +12,7 @@ interface CvDownloadButtonProps {
 
 export function CvDownloadButton({
   className = "",
-  label = "Unduh CV (PDF)",
+  label = "Unduh CV",
 }: CvDownloadButtonProps) {
   const [showNotice, setShowNotice] = useState(false);
 
