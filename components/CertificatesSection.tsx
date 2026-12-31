@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, X } from "lucide-react";
+import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -40,23 +40,18 @@ export function CertificatesSection() {
       className="border-t border-ink/10 bg-surface py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <h2
-              id="certificates-heading"
-              className="font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-tight tracking-tight text-foreground"
-            >
-              Sertifikat &amp; Pelatihan
-            </h2>
-            <p className="mt-2.5 text-base leading-relaxed text-muted">
-              Daftar pelatihan kerja yang relevan dengan lingkungan produksi,
-              kebersihan dapur, dan garmen. Seluruh item di bawah masih contoh
-              data sementara.
-            </p>
-          </div>
-          <span className="self-start rounded-md border border-ink/10 bg-background px-2.5 py-1 text-xs font-bold text-muted sm:self-end">
-            {certificates.length} contoh data
-          </span>
+        <div className="max-w-2xl">
+          <h2
+            id="certificates-heading"
+            className="font-display text-[clamp(2rem,4vw,2.75rem)] font-bold leading-tight tracking-tight text-foreground"
+          >
+            Sertifikat &amp; Pelatihan
+          </h2>
+          <p className="mt-2.5 text-base leading-relaxed text-muted">
+            Daftar pelatihan kerja yang relevan dengan lingkungan produksi,
+            kebersihan dapur, dan garmen. Data dan gambar masih contoh
+            sementara.
+          </p>
         </div>
 
         <MotionReveal className="mt-10 border-t border-ink/15">
@@ -64,36 +59,51 @@ export function CertificatesSection() {
             {certificates.map((cert) => (
               <li
                 key={cert.id}
-                className="group grid gap-4 py-6 transition-colors sm:grid-cols-12 sm:items-center sm:gap-6 sm:px-3 sm:hover:bg-background/55"
+                className="flex flex-col gap-4 py-6 transition-colors sm:flex-row sm:items-center sm:gap-6 sm:px-3 sm:hover:bg-background/55 rounded-2xl"
               >
-                <div className="sm:col-span-2">
-                  <p className="font-display text-lg font-bold text-tan-deep">
+                <div className="flex items-center gap-4 sm:gap-5">
+                  <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg border border-ink/10 bg-background sm:w-28">
+                    <Image
+                      src={cert.imageUrl}
+                      alt={cert.imageAlt}
+                      fill
+                      sizes="(min-width: 640px) 7rem, 6rem"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="font-display text-lg font-bold text-tan-deep sm:hidden">
                     {cert.year}
                   </p>
                 </div>
 
-                <div className="min-w-0 sm:col-span-7">
-                  <h3 className="font-display text-xl font-bold leading-snug tracking-tight text-foreground">
+                <div className="min-w-0 flex-1">
+                  <div className="hidden items-center gap-2 text-xs font-bold text-muted sm:flex">
+                    <span className="font-display text-sm text-tan-deep">
+                      {cert.year}
+                    </span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>{cert.category}</span>
+                  </div>
+                  <h3 className="mt-0.5 font-display text-xl font-bold leading-snug tracking-tight text-foreground">
                     {cert.title}
                   </h3>
                   <p className="mt-1 text-sm text-muted">
-                    {cert.issuer} &middot; {cert.category}
+                    {cert.issuer}
+                    <span className="sm:hidden"> &middot; {cert.category}</span>
                   </p>
                 </div>
 
-                <div className="sm:col-span-3 sm:flex sm:justify-end">
-                  <motion.button
+                <div className="sm:shrink-0">
+                  <button
                     type="button"
-                    whileTap={{ scale: 0.985 }}
                     onClick={(event) => {
                       triggerRef.current = event.currentTarget;
                       setSelected(cert);
                     }}
-                    className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-ink/20 bg-background px-4 py-2 text-sm font-bold text-foreground transition-colors hover:bg-accent-soft/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tan-deep sm:w-auto"
+                    className="inline-flex min-h-11 cursor-pointer items-center text-sm font-bold text-tan-deep underline decoration-tan-deep/45 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tan-deep"
                   >
-                    <Eye className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Lihat Detail</span>
-                  </motion.button>
+                    Buka sertifikat
+                  </button>
                 </div>
               </li>
             ))}

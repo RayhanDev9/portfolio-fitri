@@ -250,12 +250,27 @@ export const experiences: ExperienceItem[] = [
   },
 ];
 
+// Urutan terbaru di atas (2025 -> 2024 -> 2023). Seluruh item masih isMock: true.
 export const certificates: CertificateItem[] = [
+  {
+    id: "cert-hygiene",
+    title: "Higienitas & Sanitasi Area Pengolahan",
+    issuer: "Briefing Standar Operasional",
+    year: "2025",
+    category: "Higienitas",
+    description:
+      "Contoh data sertifikat dasar kebersihan diri, sanitasi meja kerja, serta alur pengemasan bersih di dapur produksi massal.",
+    imageUrl:
+      "https://images.pexels.com/photos/6373305/pexels-photo-6373305.jpeg?auto=compress&cs=tinysrgb&w=900",
+    imageAlt:
+      "Ilustrasi buku/dokumen sertifikat berwarna krem di atas meja kayu",
+    isMock: true,
+  },
   {
     id: "cert-k3",
     title: "Pengenalan K3 Dasar Lingkungan Kerja",
-    issuer: "Pelatihan Internal [MOCK]",
-    year: "2024 [MOCK]",
+    issuer: "Pelatihan Internal",
+    year: "2024",
     category: "Keselamatan Kerja",
     description:
       "Contoh data sertifikat pelatihan pengenalan keselamatan dan kesehatan kerja (K3), penggunaan APD dasar, dan pencegahan risiko ringan di area produksi.",
@@ -268,8 +283,8 @@ export const certificates: CertificateItem[] = [
   {
     id: "cert-5r",
     title: "Penerapan Budaya Kerja 5R / 5S",
-    issuer: "Workshop Operasional [MOCK]",
-    year: "2024 [MOCK]",
+    issuer: "Workshop Operasional",
+    year: "2024",
     category: "Kerapian & Produktivitas",
     description:
       "Contoh data sertifikat praktik Ringkas, Rapi, Resik, Rawat, dan Rajin untuk menjaga efisiensi serta kenyamanan area kerja harian.",
@@ -282,25 +297,11 @@ export const certificates: CertificateItem[] = [
   {
     id: "cert-qc",
     title: "Dasar Pemeriksaan Kualitas (QC) Garmen",
-    issuer: "Pelatihan Lini Produksi [MOCK]",
-    year: "2023 [MOCK]",
+    issuer: "Pelatihan Lini Produksi",
+    year: "2023",
     category: "Quality Control",
     description:
       "Contoh data sertifikat pengecekan visual kerapian jahitan, pemisahan produk sesuai standar, dan pencatatan jumlah hasil.",
-    imageUrl:
-      "https://images.pexels.com/photos/6373305/pexels-photo-6373305.jpeg?auto=compress&cs=tinysrgb&w=900",
-    imageAlt:
-      "Ilustrasi buku/dokumen sertifikat berwarna krem di atas meja kayu",
-    isMock: true,
-  },
-  {
-    id: "cert-hygiene",
-    title: "Higienitas & Sanitasi Area Pengolahan",
-    issuer: "Briefing Standar Operasional [MOCK]",
-    year: "2025 [MOCK]",
-    category: "Higienitas",
-    description:
-      "Contoh data sertifikat dasar kebersihan diri, sanitasi meja kerja, serta alur pengemasan bersih di dapur produksi massal.",
     imageUrl:
       "https://images.pexels.com/photos/6373305/pexels-photo-6373305.jpeg?auto=compress&cs=tinysrgb&w=900",
     imageAlt:
