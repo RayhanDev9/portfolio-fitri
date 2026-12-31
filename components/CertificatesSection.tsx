@@ -71,9 +71,21 @@ export function CertificatesSection() {
                       className="object-cover"
                     />
                   </div>
-                  <p className="font-display text-lg font-bold text-tan-deep sm:hidden">
-                    {cert.year}
-                  </p>
+                  <div className="sm:hidden">
+                    <p className="font-display text-lg font-bold leading-tight text-tan-deep">
+                      {cert.year}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        triggerRef.current = event.currentTarget;
+                        setSelected(cert);
+                      }}
+                      className="mt-0.5 inline-flex min-h-11 cursor-pointer items-center text-sm font-bold text-tan-deep underline decoration-tan-deep/45 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tan-deep"
+                    >
+                      Buka sertifikat
+                    </button>
+                  </div>
                 </div>
 
                 <div className="min-w-0 flex-1">
@@ -93,7 +105,7 @@ export function CertificatesSection() {
                   </p>
                 </div>
 
-                <div className="sm:shrink-0">
+                <div className="hidden sm:block sm:shrink-0">
                   <button
                     type="button"
                     onClick={(event) => {
