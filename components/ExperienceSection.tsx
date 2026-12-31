@@ -8,7 +8,7 @@ export function ExperienceSection() {
     <section
       id="pengalaman"
       aria-labelledby="experience-heading"
-      className="border-t border-ink/10 bg-background py-14 sm:py-20 lg:py-24"
+      className="scroll-mt-16 border-t border-ink/10 bg-background py-12 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">

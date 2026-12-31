@@ -50,6 +50,7 @@ export interface CertificateItem {
 }
 
 export const navItems: NavItem[] = [
+  { label: "Home", href: "#home" },
   { label: "Tentang", href: "#tentang" },
   { label: "Pengalaman", href: "#pengalaman" },
   { label: "Sertifikat", href: "#sertifikat" },

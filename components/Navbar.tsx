@@ -74,7 +74,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="border-t border-ink/10 bg-surface px-5 pb-5 pt-2 md:hidden"
+            className="absolute inset-x-0 top-full border-b border-ink/10 bg-surface px-5 pb-5 pt-2 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
